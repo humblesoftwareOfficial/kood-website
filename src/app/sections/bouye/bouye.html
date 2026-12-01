@@ -1,0 +1,26 @@
+<section id="bouye" class="bouye">
+  <img class="bouye__tree" src="baobab.webp" alt="" loading="lazy">
+  <div class="container bouye__inner">
+    <div class="bouye__text">
+      <p class="bouye__eyebrow">Saveur locale</p>
+      <h2>Du baobab <span>au pot.</span></h2>
+      <p class="bouye__lead">
+        Le bouye, c'est le fruit du baobab : une pulpe naturellement acidulée que tout le Sénégal connaît.
+        MILKY en a fait une glace.
+      </p>
+      <a class="btn bouye__cta" href="#gamme">Goûter le bouye</a>
+    </div>
+
+    <ol class="steps">
+      @for (step of steps; track step.title; let i = $index) {
+        <li>
+          <span class="steps__num">{{ i + 1 }}</span>
+          <div>
+            <strong>{{ step.title }}</strong>
+            <p>{{ step.text }}</p>
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

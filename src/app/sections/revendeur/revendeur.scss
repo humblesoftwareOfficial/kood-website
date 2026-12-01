@@ -1,0 +1,99 @@
+.revendeur {
+  padding-block: 96px;
+}
+
+.panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  padding: clamp(28px, 5vw, 64px);
+  border-radius: 32px;
+  background: var(--red);
+  color: #fff;
+
+  &__text {
+    flex: 1 1 360px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+
+    p {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+  }
+
+  &__wa {
+    background: var(--ground);
+    color: var(--ink);
+  }
+}
+
+.form {
+  flex: 1 1 360px;
+  min-width: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px;
+  border-radius: 24px;
+  background: var(--ground);
+  color: var(--ink);
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  input,
+  select {
+    box-sizing: border-box;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1.5px solid #8a7068;
+    border-radius: 12px;
+    background: #fff;
+    font: inherit;
+    font-weight: 400;
+
+    &:focus-visible {
+      outline: 3px solid var(--yellow);
+      border-color: var(--ink);
+    }
+  }
+
+  &__msg {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--red-dark);
+  }
+
+  &__submit {
+    justify-content: center;
+    min-height: 52px;
+    background: var(--ink);
+    color: var(--ground);
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+  }
+
+  &--done {
+    justify-content: center;
+    font-size: 17px;
+    line-height: 1.5;
+
+    strong {
+      font-family: var(--font-title);
+      font-size: 28px;
+    }
+  }
+}

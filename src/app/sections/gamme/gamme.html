@@ -1,0 +1,39 @@
+<section id="gamme" class="container gamme">
+  <div class="gamme__head">
+    <div>
+      <p class="eyebrow">La gamme</p>
+      <h2 class="title">Une saveur pour chacun.</h2>
+    </div>
+    <div class="tabs" role="group" aria-label="Type de produit">
+      <button type="button" [class.on]="kind() === 'creme'" [attr.aria-pressed]="kind() === 'creme'" (click)="show('creme')">
+        Crèmes glacées
+      </button>
+      <button type="button" [class.on]="kind() === 'yaourt'" [attr.aria-pressed]="kind() === 'yaourt'" (click)="show('yaourt')">
+        Yaourts glacés
+      </button>
+    </div>
+  </div>
+
+  <div class="grid">
+    @for (f of flavors; track f.id) {
+      <article class="card">
+        <div class="card__visual" [style.background]="f.color">
+          <span class="card__blob" aria-hidden="true"></span>
+          <span class="card__tag">{{ kindLabel() }}</span>
+          <!-- TODO : remplacer l'illustration par la photo détourée du produit -->
+          <div class="cup" aria-hidden="true">
+            <span class="cup__scoop" [style.background]="f.scoop"></span>
+            <span class="cup__pot logo">MILKY</span>
+          </div>
+          <svg class="card__drip" aria-hidden="true" viewBox="0 0 300 30" preserveAspectRatio="none">
+            <path d="M0 30V14C20 14 26 2 48 2S78 20 104 20S134 6 160 6S194 22 222 22S252 4 274 4S292 14 300 12V30Z" />
+          </svg>
+        </div>
+        <div class="card__body">
+          <h3>{{ f.name }}</h3>
+          <p>{{ f.line }}</p>
+        </div>
+      </article>
+    }
+  </div>
+</section>

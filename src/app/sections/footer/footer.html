@@ -1,0 +1,23 @@
+<div class="wax" aria-hidden="true"></div>
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <span class="logo">MILKY</span>
+      <p>Une marque de KOOD.<br>Crèmes glacées et yaourts glacés du Sénégal.</p>
+    </div>
+    <nav class="footer__col" aria-label="Pied de page">
+      <strong>Le site</strong>
+      <a href="#gamme">Nos glaces</a>
+      <a href="#histoire">Notre histoire</a>
+      <a href="#revendeur">Devenir revendeur</a>
+    </nav>
+    <address class="footer__col footer__col--text">
+      <strong>Contact</strong>
+      <span>{{ site.address }}</span>
+      <a [href]="site.phoneHref">{{ site.phone }}</a>
+      <a [href]="'mailto:' + site.email">{{ site.email }}</a>
+      <a [href]="site.facebook" target="_blank" rel="noopener">Facebook</a>
+    </address>
+  </div>
+  <p class="container footer__legal">© {{ year }} KOOD. Tous droits réservés.</p>
+</footer>

@@ -1,0 +1,98 @@
+:root {
+  --red: #d9141e;
+  --red-dark: #b80f18;
+  --red-deep: #7a0c14;
+  --red-deepest: #5e0810;
+  --yellow: #ffd23f;
+  --pink: #ffe3e6;
+  --ink: #2b1a12;
+  --ink-soft: #4a342a;
+  --ink-mute: #6b5246;
+  --ground: #fff8f5;
+  --line: rgba(43, 26, 18, 0.1);
+  --shadow: 0 16px 40px rgba(122, 12, 20, 0.1);
+  --font-title: 'Poppins', sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-logo: 'Baloo 2', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--ground);
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-inline: 24px;
+}
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red-dark);
+}
+
+.title {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(36px, 4.5vw, 56px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  font: 700 16px var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.logo {
+  font-family: var(--font-logo);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

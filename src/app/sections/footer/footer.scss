@@ -1,0 +1,67 @@
+.wax {
+  height: 28px;
+  background-color: var(--red-dark);
+  background-image:
+    radial-gradient(circle at 14px 14px, var(--yellow) 5px, transparent 6px),
+    radial-gradient(circle at 0 14px, var(--ground) 3px, transparent 4px),
+    radial-gradient(circle at 28px 14px, var(--ground) 3px, transparent 4px);
+  background-size: 28px 28px;
+}
+
+.footer {
+  background: var(--ink);
+  color: var(--ground);
+  font-size: 15px;
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 40px;
+    padding-block: 56px 32px;
+  }
+
+  &__brand {
+    flex: 1 1 260px;
+
+    .logo {
+      font-size: 32px;
+      color: var(--yellow);
+    }
+
+    p {
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+  }
+
+  &__col {
+    flex: 1 1 180px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    strong {
+      margin-bottom: 6px;
+    }
+
+    a {
+      padding: 8px 0;
+    }
+
+    &--text {
+      gap: 2px;
+      font-style: normal;
+
+      span {
+        padding: 8px 0;
+      }
+    }
+  }
+
+  &__legal {
+    padding-bottom: 32px;
+    font-size: 13px;
+    opacity: 0.8;
+  }
+}

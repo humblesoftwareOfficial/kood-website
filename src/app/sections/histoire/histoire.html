@@ -1,0 +1,59 @@
+<section id="histoire" class="container histoire">
+  <img
+    class="histoire__photo"
+    src="equipe.jpg"
+    width="540"
+    height="394"
+    loading="lazy"
+    alt="Le fondateur de KOOD et son équipe dans l'atelier de production"
+  >
+  <div class="histoire__text">
+    <p class="eyebrow">Notre histoire</p>
+    <h2 class="title">Une histoire de famille.</h2>
+    <dl class="timeline">
+      @for (step of timeline; track step.date) {
+        <div>
+          <dt>{{ step.date }}</dt>
+          <dd>{{ step.text }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+</section>
+
+<section class="container founders">
+  <h3>Les fondateurs</h3>
+  <div class="founders__list">
+    @for (f of founders; track f.name) {
+      <article class="founder">
+        <!-- TODO : portrait -->
+        <div class="founder__photo" aria-hidden="true"></div>
+        <div>
+          <h4>{{ f.name }}</h4>
+          <p class="founder__role">{{ f.role }}</p>
+          <p class="founder__bio">{{ f.bio }}</p>
+        </div>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="partners">
+  <div class="container partners__inner">
+    <div class="partners__intro">
+      <p class="eyebrow">Ils nous accompagnent</p>
+      <p>Des partenaires engagés aux côtés des PME sénégalaises.</p>
+    </div>
+    <ul class="partners__list">
+      @for (p of partners; track p.name) {
+        <!-- TODO : remplacer le nom par le logo officiel -->
+        <li>
+          <strong>{{ p.name }}</strong>
+          @if (p.note) {
+            <span>{{ p.note }}</span>
+          }
+        </li>
+      }
+    </ul>
+  </div>
+</section>

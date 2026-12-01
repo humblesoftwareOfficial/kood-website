@@ -1,0 +1,81 @@
+<div class="hero">
+  <div class="drops" aria-hidden="true">
+    <span class="drop d1"></span>
+    <span class="drop d2"></span>
+    <span class="drop d3"></span>
+    <span class="drop d4"></span>
+    <span class="drop d5"></span>
+    <span class="drop d6"></span>
+    <span class="bubble b1"></span>
+    <span class="bubble b2"></span>
+    <span class="bubble b3"></span>
+    <span class="bubble b4"></span>
+  </div>
+
+  <header class="container nav">
+    <a class="logo nav__logo" href="#top">MILKY</a>
+    <nav class="nav__links" aria-label="Navigation principale">
+      <a href="#gamme">Nos glaces</a>
+      <a href="#bouye">Le bouye</a>
+      <a href="#histoire">Notre histoire</a>
+    </nav>
+    <a class="btn nav__cta" href="#revendeur">Devenir revendeur</a>
+  </header>
+
+  <section id="top" class="container intro">
+    <div class="intro__text">
+      <p class="intro__eyebrow">Crèmes glacées &amp; yaourts glacés · Fabriqués au Sénégal</p>
+      <h1>Le goût d'ici, <span>glacé.</span></h1>
+      <p class="intro__lead">
+        Fraise, vanille, chocolat, bouye, bissap… MILKY, ce sont des crèmes glacées et des yaourts glacés
+        produits au Sénégal par KOOD, pour toutes les régions du pays.
+      </p>
+      <div class="intro__actions">
+        <a class="btn btn--light" href="#gamme">Découvrir les saveurs</a>
+        <a class="btn btn--ghost" href="#histoire">Notre histoire</a>
+      </div>
+
+      <div class="picker">
+        <p class="picker__label" id="picker-label">Choisissez votre saveur</p>
+        <div class="picker__list" role="group" aria-labelledby="picker-label">
+          @for (f of flavors; track f.id) {
+            <button
+              type="button"
+              class="pill"
+              [class.pill--on]="f.id === pickedId()"
+              [attr.aria-pressed]="f.id === pickedId()"
+              (click)="pick(f.id)"
+            >
+              <span class="pill__dot" [style.background]="f.color"></span>
+              {{ f.name }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <ul class="facts">
+        <li>Société créée en 2016</li>
+        <li>Production depuis décembre 2017</li>
+        <li>Fabriqué au Sénégal</li>
+      </ul>
+    </div>
+
+    <div class="intro__visual">
+      <div class="pot">
+        <div class="pot__halo" aria-hidden="true" [style.background]="picked().color"></div>
+        <!-- TODO : une photo détourée par saveur (aujourd'hui : pot fraise pour toutes) -->
+        <img class="pot__img" src="pot-milky.webp" width="1020" height="970" alt="Pot de glace MILKY" fetchpriority="high">
+      </div>
+      <div class="intro__flavor" aria-live="polite">
+        <strong>{{ picked().name }}</strong>
+        <span>{{ picked().line }}</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<svg class="drip" aria-hidden="true" viewBox="0 0 1440 120" preserveAspectRatio="none">
+  <path
+    d="M0 0H1440V40C1400 40 1390 90 1350 90S1300 30 1250 30S1180 110 1130 110S1080 50 1020 50S960 80 900 80S850 20 780 20S720 100 660 100S600 40 540 40S470 90 420 90S360 30 300 30S240 110 180 110S120 50 70 50S30 70 0 60Z"
+  />
+</svg>

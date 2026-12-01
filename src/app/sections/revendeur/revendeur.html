@@ -1,0 +1,55 @@
+<section id="revendeur" class="container revendeur">
+  <div class="panel">
+    <div class="panel__text">
+      <h2 class="title">Vendez MILKY dans votre boutique.</h2>
+      <p>Boutique, supérette, restaurant, kiosque : laissez vos coordonnées, l'équipe KOOD vous rappelle.</p>
+      @if (whatsappUrl) {
+        <a class="btn panel__wa" [href]="whatsappUrl" target="_blank" rel="noopener">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5z" />
+          </svg>
+          Écrire sur WhatsApp
+        </a>
+      }
+    </div>
+
+    @if (status() === 'sent') {
+      <div class="form form--done" role="status">
+        <strong>Merci !</strong>
+        <p>Votre demande est bien partie. L'équipe KOOD vous rappelle très vite.</p>
+      </div>
+    } @else {
+      <form class="form" #f="ngForm" (ngSubmit)="f.valid && submit()">
+        <label>
+          Nom du point de vente
+          <input type="text" name="nom" [(ngModel)]="model.nom" required autocomplete="organization">
+        </label>
+        <label>
+          Téléphone
+          <input type="tel" name="tel" [(ngModel)]="model.tel" required placeholder="+221" autocomplete="tel">
+        </label>
+        <label>
+          Ville ou région
+          <input type="text" name="ville" [(ngModel)]="model.ville" required autocomplete="address-level2">
+        </label>
+        <label>
+          Type de commerce
+          <select name="type" [(ngModel)]="model.type">
+            @for (t of types; track t) {
+              <option [value]="t">{{ t }}</option>
+            }
+          </select>
+        </label>
+        @if (f.submitted && f.invalid) {
+          <p class="form__msg" role="alert">Merci de remplir le nom, le téléphone et la ville.</p>
+        }
+        @if (status() === 'error') {
+          <p class="form__msg" role="alert">L'envoi n'a pas abouti. Réessayez dans un instant.</p>
+        }
+        <button class="btn form__submit" type="submit" [disabled]="status() === 'sending'">
+          {{ status() === 'sending' ? 'Envoi…' : 'Être rappelé' }}
+        </button>
+      </form>
+    }
+  </div>
+</section>
