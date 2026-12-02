@@ -1,0 +1,27 @@
+.pro-cta {
+  padding-block: 96px;
+
+  &__panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: clamp(28px, 5vw, 64px);
+    border-radius: 32px;
+    background: var(--red);
+    color: #fff;
+
+    p {
+      max-width: 520px;
+      margin-top: 16px;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+  }
+
+  &__btn {
+    background: var(--yellow);
+    color: var(--ink);
+  }
+}

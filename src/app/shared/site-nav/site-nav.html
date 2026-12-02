@@ -1,0 +1,30 @@
+<header class="container nav" [class.nav--open]="open()">
+  <a class="logo nav__logo" routerLink="/" (click)="close()">MILKY</a>
+
+  <button
+    type="button"
+    class="nav__burger"
+    aria-controls="nav-menu"
+    [attr.aria-expanded]="open()"
+    (click)="toggle()"
+  >
+    <span class="sr-only">{{ open() ? 'Fermer le menu' : 'Ouvrir le menu' }}</span>
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      @if (open()) {
+        <path d="M6 6l12 12M18 6L6 18" />
+      } @else {
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      }
+    </svg>
+  </button>
+
+  <div class="nav__menu" id="nav-menu">
+    <nav class="nav__links" aria-label="Navigation principale">
+      <a routerLink="/produits" (click)="close()">Nos glaces</a>
+      <a routerLink="/" fragment="bouye" (click)="close()">Le bouye</a>
+      <a routerLink="/" fragment="qualite" (click)="close()">Qualité</a>
+      <a routerLink="/" fragment="histoire" (click)="close()">Notre histoire</a>
+    </nav>
+    <a class="btn nav__cta" routerLink="/professionnels" (click)="close()">Devenir revendeur</a>
+  </div>
+</header>

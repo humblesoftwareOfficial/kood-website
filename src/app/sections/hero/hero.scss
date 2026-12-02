@@ -48,47 +48,6 @@
 .b3 { left: 60%; top: 85%; width: 18px; height: 18px; }
 .b4 { right: 12%; top: 40%; width: 16px; height: 16px; }
 
-/* Navigation */
-.nav {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-block: 20px;
-
-  &__logo {
-    font-size: 30px;
-    text-decoration: none;
-  }
-
-  &__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 28px;
-    font-size: 15px;
-    font-weight: 500;
-
-    a {
-      padding: 12px 0;
-      text-decoration: none;
-
-      &:hover {
-        text-decoration: underline;
-        text-underline-offset: 6px;
-      }
-    }
-  }
-
-  &__cta {
-    padding: 0 22px;
-    font-size: 15px;
-    background: #fff;
-    color: var(--ink);
-  }
-}
-
 /* Contenu */
 .intro {
   position: relative;
@@ -271,5 +230,68 @@
   }
   50% {
     transform: scale(1.04);
+  }
+}
+
+/* Mobile : le pot remonte juste sous le titre pour être visible dès le premier écran */
+@media (max-width: 860px) {
+  .intro {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 18px;
+    padding-block: 8px 56px;
+
+    /* Les deux colonnes s'effacent : leurs enfants sont réordonnés un à un */
+    &__text,
+    &__visual {
+      display: contents;
+    }
+
+    &__eyebrow {
+      order: 1;
+      font-size: 12px;
+    }
+
+    h1 {
+      order: 2;
+    }
+
+    &__flavor {
+      order: 4;
+
+      strong {
+        font-size: 26px;
+      }
+    }
+
+    &__lead {
+      order: 6;
+      font-size: 17px;
+    }
+
+    &__actions {
+      order: 7;
+    }
+  }
+
+  .pot {
+    order: 3;
+    align-self: center;
+    width: min(70vw, 290px);
+  }
+
+  .picker {
+    order: 5;
+    align-items: center;
+    margin-top: 0;
+
+    &__list {
+      justify-content: center;
+    }
+  }
+
+  .facts {
+    order: 8;
   }
 }

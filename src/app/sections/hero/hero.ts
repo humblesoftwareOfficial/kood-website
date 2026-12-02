@@ -1,8 +1,10 @@
 import { Component, computed, signal } from '@angular/core';
 import { FLAVORS } from '../../data/flavors';
+import { SiteNav } from '../../shared/site-nav/site-nav';
 
 @Component({
   selector: 'app-hero',
+  imports: [SiteNav],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
 })

@@ -29,8 +29,13 @@ export class Histoire {
   ];
 
   protected readonly partners = [
-    { name: 'Teranga Capital', note: '' },
-    { name: 'Investisseurs & Partenaires', note: '' },
-    { name: 'I&P Accélération au Sahel', note: 'avec l’Union européenne' },
+    { name: 'Teranga Capital', logo: 'partenaires/teranga-capital.webp', width: 318, height: 159 },
+    { name: 'Investisseurs & Partenaires', logo: 'partenaires/investisseurs-et-partenaires.webp', width: 640, height: 282 },
+    {
+      name: 'I&P Accélération au Sahel, avec l’Union européenne',
+      logo: 'partenaires/ip-acceleration-sahel-ue.webp',
+      width: 640,
+      height: 202,
+    },
   ];
 }

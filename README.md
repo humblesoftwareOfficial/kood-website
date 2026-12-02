@@ -1,6 +1,6 @@
 # milky-web
 
-Site vitrine de MILKY (KOOD) — Angular, monopage.
+Site vitrine de MILKY (KOOD) — Angular, pages pré-rendues en HTML statique.
 
 ## Développement
 
@@ -12,7 +12,11 @@ npm run build    # sortie : dist/milky-web/browser
 
 ## Déploiement Netlify
 
-`netlify.toml` contient déjà la commande de build, le dossier publié et la redirection SPA.
+`netlify.toml` contient déjà la commande de build, le dossier publié et la redirection de secours.
+`npm run build` lance d'abord `scripts/seo.mjs`, qui génère `sitemap.xml`, `robots.txt` et l'adresse du site
+(variable `URL` de Netlify) utilisée par les balises de partage.
+
+Nouvelle page : l'ajouter dans `app.routes.ts`, `app.routes.server.ts` et `scripts/seo.mjs`.
 Il suffit de connecter le dépôt Git dans Netlify (ou `netlify deploy --prod`).
 
 Le formulaire « Devenir revendeur » utilise Netlify Forms : activer la détection des

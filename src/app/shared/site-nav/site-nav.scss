@@ -1,0 +1,103 @@
+.nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 20px;
+  color: #fff;
+
+  &__logo {
+    font-size: 30px;
+    text-decoration: none;
+  }
+
+  &__burger {
+    display: none;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    cursor: pointer;
+  }
+
+  &__menu {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  &__links {
+    display: flex;
+    gap: 28px;
+    margin-inline: auto;
+    font-size: 15px;
+    font-weight: 500;
+
+    a {
+      padding: 12px 0;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 6px;
+      }
+    }
+  }
+
+  &__cta {
+    padding: 0 22px;
+    font-size: 15px;
+    background: #fff;
+    color: var(--ink);
+  }
+}
+
+/* Petits écrans : menu replié derrière le bouton */
+@media (max-width: 860px) {
+  .nav {
+    &__burger {
+      display: grid;
+    }
+
+    &__menu {
+      display: none;
+      flex: 1 1 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 24px;
+      background: var(--red-deep);
+      box-shadow: 0 24px 48px rgba(60, 0, 6, 0.35);
+    }
+
+    &--open &__menu {
+      display: flex;
+    }
+
+    &__links {
+      flex-direction: column;
+      gap: 0;
+      margin: 0;
+      font-size: 17px;
+
+      a {
+        padding: 14px 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      }
+    }
+
+    &__cta {
+      justify-content: center;
+      margin-top: 4px;
+    }
+  }
+}

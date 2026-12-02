@@ -96,3 +96,30 @@ p {
     transition: none !important;
   }
 }
+
+/* Texte réservé aux lecteurs d'écran */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Défilement « page par page », activé par la page produits (classe posée sur <html>) */
+html.snap {
+  scroll-snap-type: y proximity;
+
+  app-pro-cta,
+  app-footer {
+    display: block;
+    scroll-snap-align: start;
+  }
+}
+
+@media (min-width: 861px) and (min-height: 640px) {
+  html.snap {
+    scroll-snap-type: y mandatory;
+  }
+}

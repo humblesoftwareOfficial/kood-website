@@ -1,0 +1,78 @@
+<div class="band">
+  <app-site-nav />
+  <div class="container band__inner">
+    <p class="band__eyebrow">Nos glaces</p>
+    <h1>Six saveurs, <span>un seul plaisir.</span></h1>
+    <p class="band__lead">Crèmes glacées et yaourts glacés MILKY, des classiques aux saveurs d'ici.</p>
+  </div>
+</div>
+<svg class="drip" aria-hidden="true" viewBox="0 0 1440 120" preserveAspectRatio="none" [style.background]="flavors[0].color">
+  <path
+    d="M0 0H1440V40C1400 40 1390 90 1350 90S1300 30 1250 30S1180 110 1130 110S1080 50 1020 50S960 80 900 80S850 20 780 20S720 100 660 100S600 40 540 40S470 90 420 90S360 30 300 30S240 110 180 110S120 50 70 50S30 70 0 60Z"
+  />
+</svg>
+
+<main class="showcase" [class.showcase--animated]="animated()">
+  <!-- Points de navigation, fixés à droite pendant le défilement des saveurs -->
+  <nav class="dots" aria-label="Saveurs">
+    <ul>
+      @for (f of flavors; track f.id) {
+        <li>
+          <a routerLink="/produits" [fragment]="f.id" [class.on]="active() === f.id" [attr.aria-current]="active() === f.id ? 'true' : null">
+            <span class="dots__label">{{ f.name }}</span>
+            <span class="dots__dot" [style.background]="f.scoop"></span>
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+
+  @for (f of flavors; track f.id; let i = $index) {
+    <section
+      class="panel"
+      [id]="f.id"
+      [class.panel--flip]="i % 2 === 1"
+      [class.is-in]="shown().has(f.id)"
+      [style.background]="f.color"
+    >
+      <div class="container panel__inner">
+        <div class="panel__visual">
+          <span class="panel__ghost" aria-hidden="true">{{ f.name }}</span>
+          <span class="panel__halo" aria-hidden="true"></span>
+          <div class="panel__product">
+          @if (f.image) {
+            <img class="panel__photo" [src]="f.image" [alt]="'Pot de glace MILKY ' + f.name">
+          } @else {
+            <!-- TODO : ajouter « image » à la saveur dans flavors.ts dès que la photo détourée est disponible -->
+            <div class="cup" aria-hidden="true">
+              <span class="cup__scoop cup__scoop--l" [style.background]="f.scoop"></span>
+              <span class="cup__scoop cup__scoop--r" [style.background]="f.scoop"></span>
+              <span class="cup__scoop cup__scoop--t" [style.background]="f.scoop"></span>
+              <span class="cup__pot logo">MILKY</span>
+            </div>
+          }
+          </div>
+        </div>
+
+        <div class="panel__text">
+          <p class="panel__index" aria-hidden="true">0{{ i + 1 }}</p>
+          <h2>{{ f.name }}</h2>
+          <p class="panel__line">{{ f.line }}</p>
+          <p class="panel__desc">[DESCRIPTION DE LA SAVEUR — GOÛT, INGRÉDIENTS — À COMPLÉTER]</p>
+          <ul class="panel__formats" aria-label="Formats disponibles">
+            @for (format of formats; track format) {
+              <li>{{ format }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+
+      <svg class="panel__drip" aria-hidden="true" viewBox="0 0 1440 90" preserveAspectRatio="none" [style.fill]="f.color">
+        <path d="M0 0H1440V30C1390 30 1380 70 1330 70S1270 20 1210 20S1140 86 1080 86S1010 36 950 36S880 64 820 64S760 14 690 14S620 80 560 80S490 30 430 30S360 70 300 70S240 22 180 22S110 84 60 84S20 50 0 46Z" />
+      </svg>
+    </section>
+  }
+
+</main>
+
+<app-pro-cta />

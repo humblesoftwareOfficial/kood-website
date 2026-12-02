@@ -16,7 +16,7 @@
 
   <div class="grid">
     @for (f of flavors; track f.id) {
-      <article class="card">
+      <a class="card" routerLink="/produits" [fragment]="f.id">
         <div class="card__visual" [style.background]="f.color">
           <span class="card__blob" aria-hidden="true"></span>
           <span class="card__tag">{{ kindLabel() }}</span>
@@ -33,7 +33,9 @@
           <h3>{{ f.name }}</h3>
           <p>{{ f.line }}</p>
         </div>
-      </article>
+      </a>
     }
   </div>
+
+  <a class="btn gamme__more" routerLink="/produits">Voir tous les produits</a>
 </section>

@@ -5,8 +5,8 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# Application monopage : toute URL inconnue renvoie vers index.html
+# Les pages sont pré-rendues ; toute autre URL retombe sur la version client de l'application
 [[redirects]]
   from = "/*"
-  to = "/index.html"
+  to = "/index.csr.html"
   status = 200

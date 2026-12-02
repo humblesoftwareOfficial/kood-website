@@ -6,10 +6,12 @@ export interface Flavor {
   color: string;
   /** Couleur de la boule de glace */
   scoop: string;
+  /** Photo détourée du produit (dans public/). Sans photo, un pot dessiné est affiché. */
+  image?: string;
 }
 
 export const FLAVORS: Flavor[] = [
-  { id: 'fraise', name: 'Fraise', line: 'La préférée, rose et fruitée.', color: '#FFC2D1', scoop: '#F58CA8' },
+  { id: 'fraise', name: 'Fraise', line: 'La préférée, rose et fruitée.', color: '#FFC2D1', scoop: '#F58CA8', image: 'pot-milky.webp' },
   { id: 'vanille', name: 'Vanille', line: 'La douceur que tout le monde aime.', color: '#F6D97A', scoop: '#FFF3C9' },
   { id: 'chocolat', name: 'Chocolat', line: 'Intense, pour les vrais gourmands.', color: '#C98A5E', scoop: '#6B3A22' },
   { id: 'bouye', name: 'Bouye', line: 'Le fruit du baobab, en version glacée.', color: '#E9C99A', scoop: '#FFF6E8' },

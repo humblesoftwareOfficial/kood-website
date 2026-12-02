@@ -1,0 +1,25 @@
+<section id="qualite" class="container qualite">
+  <div class="qualite__head">
+    <p class="eyebrow">Qualité &amp; fabrication</p>
+    <h2 class="title">Fabriquée avec soin, au Sénégal.</h2>
+    <p class="qualite__lead">
+      De l'atelier au congélateur de votre boutique, chaque glace MILKY suit le même parcours.
+    </p>
+  </div>
+
+  <ol class="qualite__steps">
+    @for (step of steps; track step.title; let i = $index) {
+      <li>
+        <span class="qualite__num" aria-hidden="true">{{ i + 1 }}</span>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.text }}</p>
+      </li>
+    }
+  </ol>
+
+  <ul class="qualite__badges" aria-label="Nos engagements">
+    @for (c of commitments; track c) {
+      <li>{{ c }}</li>
+    }
+  </ul>
+</section>

@@ -1,0 +1,75 @@
+<div class="band">
+  <app-site-nav />
+  <div class="container band__inner">
+    <p class="band__eyebrow">Espace professionnels</p>
+    <h1>Faites entrer MILKY <span>dans votre commerce.</span></h1>
+    <p class="band__lead">
+      Boutiques, supérettes, restaurants, kiosques : rejoignez les points de vente qui distribuent
+      les crèmes glacées et yaourts glacés MILKY.
+    </p>
+    <a class="btn band__btn" routerLink="/professionnels" fragment="revendeur">Demander à être rappelé</a>
+  </div>
+</div>
+<svg class="drip" aria-hidden="true" viewBox="0 0 1440 120" preserveAspectRatio="none">
+  <path
+    d="M0 0H1440V40C1400 40 1390 90 1350 90S1300 30 1250 30S1180 110 1130 110S1080 50 1020 50S960 80 900 80S850 20 780 20S720 100 660 100S600 40 540 40S470 90 420 90S360 30 300 30S240 110 180 110S120 50 70 50S30 70 0 60Z"
+  />
+</svg>
+
+<main>
+  <section class="container block">
+    <p class="eyebrow">Pourquoi MILKY</p>
+    <h2 class="title">Les avantages du revendeur.</h2>
+    <ul class="cards">
+      @for (b of benefits; track b.title) {
+        <li>
+          <h3>{{ b.title }}</h3>
+          <p>{{ b.text }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="products">
+    <div class="container block">
+      <p class="eyebrow">Les produits</p>
+      <h2 class="title">Ce que vous pouvez vendre.</h2>
+      <div class="products__cols">
+        <div>
+          <h3>Saveurs</h3>
+          <ul class="chips">
+            @for (f of flavors; track f.id) {
+              <li><span class="chips__dot" [style.background]="f.color"></span>{{ f.name }}</li>
+            }
+          </ul>
+        </div>
+        <div>
+          <h3>Formats</h3>
+          <ul class="chips">
+            @for (f of formats; track f) {
+              <li>{{ f }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container block">
+    <p class="eyebrow">Comment ça marche</p>
+    <h2 class="title">Un partenariat en trois étapes.</h2>
+    <ol class="steps">
+      @for (s of steps; track s.title; let i = $index) {
+        <li>
+          <span class="steps__num" aria-hidden="true">{{ i + 1 }}</span>
+          <div>
+            <h3>{{ s.title }}</h3>
+            <p>{{ s.text }}</p>
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <app-revendeur />
+</main>
