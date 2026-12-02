@@ -4,7 +4,7 @@
 import { writeFileSync } from 'node:fs';
 
 const siteUrl = (process.env.URL || 'http://localhost:4200').replace(/\/$/, '');
-const routes = ['/', '/produits', '/professionnels'];
+const routes = ['/', '/produits', '/professionnels', '/contact', '/mentions-legales'];
 const today = new Date().toISOString().slice(0, 10);
 
 writeFileSync(

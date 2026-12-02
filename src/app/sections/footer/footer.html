@@ -10,6 +10,7 @@
       <a routerLink="/produits">Nos glaces</a>
       <a routerLink="/" fragment="histoire">Notre histoire</a>
       <a routerLink="/professionnels">Devenir revendeur</a>
+      <a routerLink="/contact">Contact</a>
     </nav>
     <address class="footer__col footer__col--text">
       <strong>Contact</strong>
@@ -19,5 +20,7 @@
       <a [href]="site.facebook" target="_blank" rel="noopener">Facebook</a>
     </address>
   </div>
-  <p class="container footer__legal">© {{ year }} KOOD. Tous droits réservés.</p>
+  <p class="container footer__legal">
+    © {{ year }} KOOD. Tous droits réservés. · <a routerLink="/mentions-legales">Mentions légales</a>
+  </p>
 </footer>

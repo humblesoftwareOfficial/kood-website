@@ -1,0 +1,76 @@
+<div class="band">
+  <app-site-nav />
+  <div class="container band__inner">
+    <h1>Mentions légales</h1>
+  </div>
+</div>
+
+<!-- Projet de texte : les éléments entre crochets et l'ensemble de la page sont à faire valider par KOOD -->
+<main class="container legal">
+  <section>
+    <h2>Éditeur du site</h2>
+    <p>
+      Ce site est édité par <strong>KOOD SARL</strong>, société de droit sénégalais, qui produit et
+      commercialise les crèmes glacées et yaourts glacés de la marque MILKY.
+    </p>
+    <dl>
+      <div><dt>Siège social</dt><dd>{{ site.address }}, Dakar, Sénégal</dd></div>
+      <div><dt>Capital social</dt><dd>[CAPITAL SOCIAL]</dd></div>
+      <div><dt>RCCM</dt><dd>[NUMÉRO RCCM]</dd></div>
+      <div><dt>NINEA</dt><dd>[NUMÉRO NINEA]</dd></div>
+      <div><dt>Téléphone</dt><dd><a [href]="site.phoneHref">{{ site.phone }}</a></dd></div>
+      <div><dt>E-mail</dt><dd><a [href]="'mailto:' + site.email">{{ site.email }}</a></dd></div>
+      <div><dt>Directeur de la publication</dt><dd>[NOM DU DIRECTEUR DE LA PUBLICATION]</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Hébergement</h2>
+    <p>
+      Le site est hébergé par Netlify, Inc., 101 2nd Street, Suite 575, San Francisco, CA 94105, États-Unis —
+      <a href="https://www.netlify.com" target="_blank" rel="noopener">www.netlify.com</a>.
+    </p>
+  </section>
+
+  <section>
+    <h2>Propriété intellectuelle</h2>
+    <p>
+      La marque MILKY, les logos, les textes, les photographies et les éléments graphiques de ce site sont la
+      propriété de KOOD ou de ses partenaires. Toute reproduction ou réutilisation, totale ou partielle, sans
+      autorisation écrite préalable est interdite.
+    </p>
+  </section>
+
+  <section>
+    <h2>Données personnelles</h2>
+    <p>
+      Les formulaires du site (contact et demande de rappel revendeur) recueillent les informations que vous
+      saisissez : nom, téléphone ou e-mail, ville, type de commerce et message. Elles servent uniquement à
+      répondre à votre demande et ne sont ni vendues ni cédées à des tiers. Elles sont transmises à KOOD par
+      l'intermédiaire de notre hébergeur.
+    </p>
+    <p>
+      Conformément à la loi n° 2008-12 du 25 janvier 2008 sur la protection des données à caractère personnel,
+      vous disposez d'un droit d'accès, de rectification, d'opposition et de suppression des données vous
+      concernant. Pour l'exercer, écrivez à
+      <a [href]="'mailto:' + site.email">{{ site.email }}</a>.
+    </p>
+    <p>[DURÉE DE CONSERVATION DES DEMANDES ET DÉCLARATION AUPRÈS DE LA CDP — À COMPLÉTER]</p>
+  </section>
+
+  <section>
+    <h2>Cookies et services tiers</h2>
+    <p>
+      Ce site n'utilise pas de cookies publicitaires. La page <a routerLink="/contact">Contact</a> affiche une
+      carte Google Maps, et les polices de caractères sont fournies par Google Fonts : ces services peuvent
+      collecter des données techniques, comme votre adresse IP, selon leurs propres règles de confidentialité.
+    </p>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p>
+      Pour toute question sur ce site, écrivez-nous depuis la page <a routerLink="/contact">Contact</a>.
+    </p>
+  </section>
+</main>

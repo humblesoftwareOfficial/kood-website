@@ -13,5 +13,13 @@ export const routes: Routes = [
     path: 'professionnels',
     loadComponent: () => import('./pages/professionnels/professionnels').then((m) => m.Professionnels),
   },
+  {
+    path: 'contact',
+    loadComponent: () => import('./pages/contact/contact').then((m) => m.Contact),
+  },
+  {
+    path: 'mentions-legales',
+    loadComponent: () => import('./pages/mentions-legales/mentions-legales').then((m) => m.MentionsLegales),
+  },
   { path: '**', redirectTo: '' },
 ];
