@@ -7,5 +7,6 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'professionnels', renderMode: RenderMode.Prerender },
   { path: 'contact', renderMode: RenderMode.Prerender },
   { path: 'mentions-legales', renderMode: RenderMode.Prerender },
+  { path: 'confidentialite', renderMode: RenderMode.Prerender },
   { path: '**', renderMode: RenderMode.Client },
 ];
